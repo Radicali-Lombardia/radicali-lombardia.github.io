@@ -141,3 +141,4 @@ h1,h2,h3,.t{font-family:Titoli,Impact,sans-serif;font-weight:900;font-variation-
 /* sul telefono, al posto dell'elenco delle battaglie c'è solo un banner */
 .banner-art{display:none}
 @media(max-width:860px){.casa .battaglie{display:none}.banner-art{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#000;color:#FFB8D2;padding:44px var(--lato);text-decoration:none;text-transform:none;font-size:min(9.4vw,64px);font-weight:700;letter-spacing:-.03em;--w:88}.banner-art svg{flex:none;width:1em;height:1em}.banner-art:active{background:#073917}}
+.banner-art{line-height:1}.banner-art small{display:block;margin-top:14px;font:500 17px/1.3 Ubuntu,sans-serif;letter-spacing:0;color:#fff}
