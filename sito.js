@@ -1,4 +1,6 @@
 {
+// chi arriva da un vecchio link con index.html vede l'indirizzo pulito
+if(/\/index\.html$/.test(location.pathname))history.replaceState(history.state,'',location.pathname.slice(0,-10)+location.search+location.hash);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],vivo=document.documentElement.classList.contains('vivo');
 const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),dolce=x=>x*x*(3-2*x),oggi=(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date());
 $$('[data-fino]').forEach(x=>{if(oggi>x.dataset.fino)x.remove()});
