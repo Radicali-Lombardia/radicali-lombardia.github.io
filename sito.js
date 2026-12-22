@@ -33,7 +33,7 @@ const pieno=(el,largo)=>{const v=el.style.fontVariationSettings,tr=el.style.tran
 const voci=$$('.contatti a'),tit=$('.titolone h1');
 function misura(){
   voci.forEach(r=>{const t=$('.t',r);r.max=Math.min(118,pieno(t,r.clientWidth-4))});
-  if(tit&&!tit.dataset.no)tit.style.fontVariationSettings=`"wdth" ${pieno(tit,tit.parentElement.clientWidth-parseFloat(getComputedStyle(tit.parentElement).paddingLeft)*2-4)}`;
+  if(tit&&!tit.dataset.no)tit.style.fontVariationSettings=`"wdth" ${Math.min(96,pieno(tit,tit.parentElement.clientWidth-parseFloat(getComputedStyle(tit.parentElement).paddingLeft)*2-4))}`;
 }
 document.fonts.load('900 60px Titoli').then(()=>{misura();addEventListener('resize',misura)});
 voci.forEach(r=>{const t=$('.t',r),su=()=>t.style.fontVariationSettings=`"wdth" ${r.max}`,giu=()=>t.style.fontVariationSettings='';r.onpointerenter=r.onfocus=su;r.onpointerleave=r.onblur=giu});
