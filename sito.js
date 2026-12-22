@@ -14,8 +14,8 @@ m.onclick=()=>menu(!nav.classList.contains('aperto'));nav.onclick=()=>menu(false
 let ultimo=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ultimo)>6){testa.classList.toggle('via',y>ultimo&&y>200&&!nav.classList.contains('aperto'));ultimo=y}},{passive:true});
 testa.addEventListener('focusin',()=>testa.classList.remove('via'));
 
-// in home la testata prende il colore della sezione che ha sotto
-{const pezzi=$$('.casa main>*');if(pezzi.length){const chiaro=c=>{const[a,b,d]=c.startsWith('#')?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):c.match(/[\d.]+/g).map(Number);return a*.3+b*.59+d*.11>140};
+// la testata prende il colore della sezione che ha sotto
+{const pezzi=$$('.albero-pag>section,.casa main>:not(.albero-pag,.lettura)');if(pezzi.length){const chiaro=c=>{const[a,b,d]=c.startsWith('#')?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):c.match(/[\d.]+/g).map(Number);return a*.3+b*.59+d*.11>140};
   const veste=()=>{const s=pezzi.find(x=>{const b=x.getBoundingClientRect();return b.height&&b.top<=40&&b.bottom>40});if(!s)return;const ta=s.dataset.tinta?.split(',')[0],f=ta||getComputedStyle(s).backgroundColor;testa.style.background=ta?'none':f;document.body.classList.toggle('chiara',chiaro(f))};
   addEventListener('scroll',veste,{passive:true});addEventListener('resize',veste);if(ap)new MutationObserver(veste).observe(ap.el,{attributes:true,attributeFilter:['data-tinta']});veste()}}
 
