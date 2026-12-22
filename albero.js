@@ -37,12 +37,14 @@ function mostra(id){
 }
 // la frase continua "vorrei la libertà di": se chi scrive ripete l'inizio, lo togliamo
 const pulisci=t=>{t=t.trim().replace(/\s+/g,' ');const c=t.replace(/^(sotto l[’']albero )?(vorrei )?((la )?libertà )?(di |d[’'](?=[aeiouàèéìòù]))?/i,'').replace(/[.\s]+$/,'');return c||t};
+// statistiche: si conta solo il gesto, mai quello che è scritto né la firma
+const segna=(path,title)=>{try{window.goatcounter?.count?.({path,title,event:true})}catch{}};
 $('#scrivi').onsubmit=e=>{e.preventDefault();const t=pulisci(campo.value);if(!t){campo.focus();return}
   // sui rami c'è posto per sei: la settima prende il posto della più vecchia
   const nuove=cartelli.filter(o=>o.c.dataset.testo);let posto=D.length+nuove.length;if(nuove.length===MAX){const v=nuove[0];posto=v.i;v.c.remove();cartelli.splice(cartelli.indexOf(v),1)}
   const c=el('button','t cartello nuovo',t);c.type='button';c.dataset.id='mia'+ ++appese;c.dataset.testo=t;box.append(c);aggiungi(c,posto);
   const o=cartelli.at(-1),s=scena.getBoundingClientRect(),r=campo.getBoundingClientRect();if(!fermo){o.da=[r.left+r.width/2-s.left,r.top-s.top];o.entra=0}
-  campo.value='';campo.blur();gira(o.a);mostra(c.dataset.id)};
+  campo.value='';campo.blur();gira(o.a);mostra(c.dataset.id);segna('albero-appesa','Albero: libertà appesa')};
 fai();let larga=innerWidth;addEventListener('resize',()=>{if(innerWidth!==larga||innerWidth>860){larga=innerWidth;fai()}});requestAnimationFrame(quadro);
 
 // card 1080x1440: l'albero a tinte piatte, la rosa in cima, la libertà appesa e il link in fondo
@@ -68,9 +70,9 @@ async function disegna(){
 nome.oninput=disegna;modulo.addEventListener('change',disegna);
 const crea=async()=>{await disegna();return new Promise((s,n)=>tela.toBlob(b=>b?s(new File([b],'la-mia-liberta.png',{type:'image/png'})):n(Error('immagine non creata')),'image/png'))};
 function salva(b){const a=el('a');a.href=URL.createObjectURL(b);a.download=b.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3e4)}
-modulo.onsubmit=async e=>{e.preventDefault();salva(await crea())};
+modulo.onsubmit=async e=>{e.preventDefault();salva(await crea());segna('card-scaricata','Albero: card scaricata')};
 const manda=$('#manda'),copia=$('#copia');
 try{manda.hidden=!navigator.canShare?.({files:[new File(['x'],'x.png',{type:'image/png'})]})}catch{}
-manda.onclick=async()=>{const f=await crea();try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')salva(f)}};
-copia.onclick=async()=>{try{await navigator.clipboard.writeText('https://'+LINK+'/');copia.textContent='Link copiato'}catch{copia.textContent=LINK}setTimeout(()=>copia.textContent='Copia il link',2500)};
+manda.onclick=async()=>{const f=await crea();try{await navigator.share({files:[f]});segna('card-condivisa','Albero: card condivisa')}catch(e){if(e.name!=='AbortError'){salva(f);segna('card-scaricata','Albero: card scaricata')}}};
+copia.onclick=async()=>{try{await navigator.clipboard.writeText('https://'+LINK+'/');copia.textContent='Link copiato';segna('link-copiato','Albero: link copiato')}catch{copia.textContent=LINK}setTimeout(()=>copia.textContent='Copia il link',2500)};
 }
